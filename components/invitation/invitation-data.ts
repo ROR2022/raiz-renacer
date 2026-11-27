@@ -3,6 +3,13 @@ export const defaultMusicUrl = process.env.NEXT_PUBLIC_INVITATION_MUSIC_URL || "
 export const businessWhatsappUrl =
   "https://wa.me/527777937484?text=Hola%2C%20quiero%20crear%20una%20experiencia%20digital%20para%20mi%20evento."
 
+export const raizRenacerWhatsappMessage =
+  "Hola me interesa tu evento Raiz & Renacer me pueden dar mas información, gracias."
+
+export function getWhatsappUrl(phone: string, message = raizRenacerWhatsappMessage) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
+}
+
 export const ritualPhrases = [
   "Honrar lo vivido.",
   "Liberar lo que pesa.",

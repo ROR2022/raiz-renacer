@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check } from "lucide-react"
 import type { PublicEvent } from "@/lib/events/types"
 import type { InvitationGuest, RsvpState } from "./invitation-types"
+import { getWhatsappUrl } from "./invitation-data"
 
 export function RsvpSection({
   event,
@@ -53,7 +54,7 @@ export function RsvpSection({
           </form>
         )}
         <div className="rsvp-links">
-          {whatsappPhone && <a href={`https://wa.me/${whatsappPhone}`} target="_blank" rel="noreferrer">Escribir por WhatsApp <ArrowUpRight size={14} /></a>}
+          {whatsappPhone && <a href={getWhatsappUrl(whatsappPhone)} target="_blank" rel="noreferrer">Escribir por WhatsApp <ArrowUpRight size={14} /></a>}
           {guest?.public_token && isLocationConfirmed && (
             <a href={event?.event.slug ? `/evento/${event.event.slug}/pase/${guest.public_token}` : `/pase/${guest.public_token}`}>Ver mi pase <ArrowUpRight size={14} /></a>
           )}
