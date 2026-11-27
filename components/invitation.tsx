@@ -117,6 +117,7 @@ export default function Invitation({
             event={event}
             guest={guest}
             rsvpState={state.rsvpState}
+            rsvpError={state.rsvpError}
             rsvpConfirmed={state.rsvpConfirmed}
             reservationLink={state.reservationLink}
             whatsappPhone={state.whatsappPhone}

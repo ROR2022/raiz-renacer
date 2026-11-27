@@ -9,6 +9,7 @@ export function useInvitationState({ event, guest }: { event: PublicEvent | null
   const [opened, setOpened] = useState(false)
   const [opening, setOpening] = useState(false)
   const [rsvpState, setRsvpState] = useState<RsvpState>("idle")
+  const [rsvpError, setRsvpError] = useState("")
   const [rsvpConfirmed, setRsvpConfirmed] = useState(false)
   const [reservationLink, setReservationLink] = useState<string | null>(null)
   const [dishOpen, setDishOpen] = useState<number | null>(null)
@@ -36,6 +37,7 @@ export function useInvitationState({ event, guest }: { event: PublicEvent | null
 
   async function handleRsvp(formData: FormData) {
     setRsvpState("sending")
+    setRsvpError("")
     try {
       const attending = String(formData.get("attending"))
       const result = await submitPublicRsvp({
@@ -57,7 +59,8 @@ export function useInvitationState({ event, guest }: { event: PublicEvent | null
           : null,
       )
       setRsvpState("success")
-    } catch {
+    } catch (error) {
+      setRsvpError(error instanceof Error ? error.message : "No pudimos guardar tu respuesta. Inténtalo nuevamente.")
       setRsvpState("error")
     }
   }
@@ -66,6 +69,7 @@ export function useInvitationState({ event, guest }: { event: PublicEvent | null
     opened,
     opening,
     rsvpState,
+    rsvpError,
     rsvpConfirmed,
     reservationLink,
     dishOpen,

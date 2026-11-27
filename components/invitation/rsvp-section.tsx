@@ -7,6 +7,7 @@ export function RsvpSection({
   event,
   guest,
   rsvpState,
+  rsvpError,
   rsvpConfirmed,
   reservationLink,
   whatsappPhone,
@@ -15,6 +16,7 @@ export function RsvpSection({
   event: PublicEvent | null
   guest: InvitationGuest | null
   rsvpState: RsvpState
+  rsvpError: string
   rsvpConfirmed: boolean
   reservationLink: string | null
   whatsappPhone: string
@@ -50,7 +52,7 @@ export function RsvpSection({
             <label>Restricciones alimentarias<input name="dietary" placeholder="Alergias o preferencias (opcional)" /></label>
             <label>Algo más que quieras compartir<textarea name="comments" rows={3} placeholder="Tu mensaje (opcional)" /></label>
             <button className="gold-button" disabled={rsvpState === "sending"}>{rsvpState === "sending" ? "Enviando…" : "Confirmar asistencia"}<ArrowUpRight size={15} /></button>
-            {rsvpState === "error" && <p className="form-message error" role="alert">No pudimos guardar tu respuesta. Inténtalo nuevamente.</p>}
+            {rsvpState === "error" && <p className="form-message error" role="alert">{rsvpError || "No pudimos guardar tu respuesta. Inténtalo nuevamente."}</p>}
           </form>
         )}
         <div className="rsvp-links">
