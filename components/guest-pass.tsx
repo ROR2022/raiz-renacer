@@ -22,7 +22,7 @@ export default function GuestPass({
 }) {
   const guestName = pass?.full_name || fallbackGuest?.fullName
   const isAvailable = pass
-    ? pass.pass_status === "active" && (pass.guest_status === "confirmed" || pass.guest_status === "checked_in")
+    ? pass.pass_status === "active" && pass.reservation_status === "approved" && pass.access_status === "authorized" && (pass.guest_status === "confirmed" || pass.guest_status === "checked_in")
     : fallbackGuest?.status === "confirmed" || fallbackGuest?.status === "checked_in"
 
   const eventName = event?.event.name || "Raíz & Renacer"

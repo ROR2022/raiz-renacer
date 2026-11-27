@@ -1,7 +1,7 @@
 "use client"
 
 import { createSupabaseBrowserClient } from "@/lib/supabase/browser"
-import type { Guest, GuestStatus, ReservationStatus } from "@/lib/guests"
+import type { AccessStatus, AttendanceStatus, Guest, GuestStatus, ReservationStatus } from "@/lib/guests"
 import type { GuestInput } from "@/lib/services"
 
 const eventSlug = process.env.NEXT_PUBLIC_EVENT_SLUG || "raiz-renacer"
@@ -14,7 +14,7 @@ async function getEventId() {
   return event.id
 }
 
-function mapGuest(row: Record<string, unknown>): Guest {
+function mapGuest(row: Record<string, unknown>, rsvp?: { attending: boolean; submitted_at: string }): Guest {
   return {
     id: String(row.id),
     fullName: String(row.full_name),
@@ -24,6 +24,9 @@ function mapGuest(row: Record<string, unknown>): Guest {
     dietaryRestrictions: typeof row.dietary_restrictions === "string" ? row.dietary_restrictions : undefined,
     personalMessage: typeof row.personal_message === "string" ? row.personal_message : undefined,
     status: row.status as GuestStatus,
+    accessStatus: row.access_status as AccessStatus,
+    attendanceStatus: rsvp ? (rsvp.attending ? "confirmed" : "declined") : "pending" as AttendanceStatus,
+    attendanceSubmittedAt: rsvp?.submitted_at,
     reservationStatus: row.reservation_status as ReservationStatus,
     requestedAt: String(row.reservation_requested_at || row.created_at),
     reviewedAt: typeof row.reservation_reviewed_at === "string" ? row.reservation_reviewed_at : undefined,
@@ -39,12 +42,25 @@ export async function getGuests(): Promise<Guest[]> {
   const eventId = await getEventId()
   const { data, error } = await createSupabaseBrowserClient()
     .from("guests")
-    .select("id, full_name, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
+    .select("id, full_name, phone, email, allowed_companions, dietary_restrictions, personal_message, status, access_status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
     .eq("event_id", eventId)
     .order("created_at", { ascending: false })
 
   if (error) throw new Error(`No se pudieron cargar los invitados: ${error.message}`)
-  return (data ?? []).map(mapGuest)
+  const { data: rsvps, error: rsvpError } = await createSupabaseBrowserClient()
+    .from("rsvps")
+    .select("guest_id, attending, submitted_at")
+    .eq("event_id", eventId)
+    .order("submitted_at", { ascending: false })
+
+  if (rsvpError) throw new Error(`No se pudieron cargar las confirmaciones: ${rsvpError.message}`)
+  const latestRsvp = new Map<string, { attending: boolean; submitted_at: string }>()
+  const rsvpRows = (rsvps ?? []) as Array<{ guest_id: string; attending: boolean; submitted_at: string }>
+  for (const rsvp of rsvpRows) {
+    if (!latestRsvp.has(String(rsvp.guest_id))) latestRsvp.set(String(rsvp.guest_id), { attending: rsvp.attending === true, submitted_at: String(rsvp.submitted_at) })
+  }
+  const guestRows = (data ?? []) as Array<Record<string, unknown>>
+  return guestRows.map(row => mapGuest(row, latestRsvp.get(String(row.id))))
 }
 
 export async function createGuest(data: GuestInput): Promise<Guest> {
@@ -73,7 +89,8 @@ export async function createGuest(data: GuestInput): Promise<Guest> {
     dietaryRestrictions: data.dietaryRestrictions,
     personalMessage: data.personalMessage,
     status: data.status,
-    reservationStatus: data.status === "confirmed" ? "approved" : "pending_payment",
+    accessStatus: data.status === "confirmed" ? "authorized" : data.status === "cancelled" ? "revoked" : "pending",
+    reservationStatus: "pending_payment",
     requestedAt: now,
     publicToken: String(created.public_token),
     createdAt: now,
@@ -92,10 +109,11 @@ export async function updateGuest(id: string, data: Partial<GuestInput>): Promis
       ...(data.dietaryRestrictions !== undefined ? { dietary_restrictions: data.dietaryRestrictions || null } : {}),
       ...(data.personalMessage !== undefined ? { personal_message: data.personalMessage || null } : {}),
       ...(data.status !== undefined ? { status: data.status } : {}),
+      ...(data.status !== undefined ? { access_status: data.status === "confirmed" || data.status === "checked_in" ? "authorized" : data.status === "cancelled" ? "revoked" : "pending" } : {}),
       updated_at: new Date().toISOString(),
     })
     .eq("id", id)
-    .select("id, full_name, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
+    .select("id, full_name, phone, email, allowed_companions, dietary_restrictions, personal_message, status, access_status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
     .maybeSingle()
 
   if (error) throw new Error(`No se pudo actualizar el invitado: ${error.message}`)

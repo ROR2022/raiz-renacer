@@ -1,5 +1,7 @@
 export type GuestStatus = "pending" | "sent" | "confirmed" | "declined" | "checked_in" | "cancelled"
 export type ReservationStatus = "new" | "pending_payment" | "payment_review" | "approved" | "declined"
+export type AccessStatus = "pending" | "authorized" | "revoked"
+export type AttendanceStatus = "confirmed" | "declined" | "pending"
 
 export interface Guest {
   id: string
@@ -10,6 +12,9 @@ export interface Guest {
   dietaryRestrictions?: string
   personalMessage?: string
   status: GuestStatus
+  accessStatus?: AccessStatus
+  attendanceStatus?: AttendanceStatus
+  attendanceSubmittedAt?: string
   reservationStatus?: ReservationStatus
   requestedAt?: string
   reviewedAt?: string

@@ -72,6 +72,8 @@ export interface PublicPassRecord {
   allowed_companions: number
   guest_status: string
   pass_status: string
+  access_status: string
+  reservation_status: string
 }
 
 export interface PublicEvent {
