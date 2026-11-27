@@ -1,0 +1,36 @@
+import { ChevronDown } from "lucide-react"
+import { eventImages } from "@/lib/images"
+import { menu } from "./invitation-data"
+
+export function MenuSection({ dishOpen, onToggle }: { dishOpen: number | null; onToggle: (index: number) => void }) {
+  return (
+    <section className="menu-section section-pad">
+      <div className="section-kicker"><span>05</span><span>EL MENÚ · UNA HISTORIA EN CUATRO TIEMPOS</span></div>
+      <div className="menu-heading">
+        <h2>Sabores que<br /><em>cuentan historias.</em></h2>
+        <p>Un diálogo entre el fuego, la tierra y la memoria.</p>
+      </div>
+      <div className="menu-list">
+        {menu.map((dish, index) => (
+          <article className={`menu-item ${dishOpen === index ? "active" : ""}`} key={dish.title}>
+            <button className="menu-toggle" aria-expanded={dishOpen === index} onClick={() => onToggle(dishOpen === index ? -1 : index)}>
+              <span className="menu-number">0{index + 1}</span>
+              <span className="menu-title">{dish.title}</span>
+              <span className="menu-plus"><ChevronDown size={17} /></span>
+            </button>
+            {dishOpen === index && (
+              <div className="menu-detail">
+                <div className="dish-image" style={{ backgroundImage: `url(${eventImages.menuImages[index]})` }} role="img" aria-label={`Presentación de ${dish.title}`} />
+                <div>
+                  <p>{dish.description}</p>
+                  <span className="eyebrow">MARIDAJE</span>
+                  <p className="pairing">{dish.pairing}</p>
+                </div>
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
