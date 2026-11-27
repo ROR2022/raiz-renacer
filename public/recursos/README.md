@@ -36,6 +36,8 @@ Recursos reunidos para la experiencia **Raíz & Renacer: Alquimia de los sentido
 
 | Archivo | Dimensiones | Descripción / posible uso |
 |---|---:|---|
+| `foto-Chef.jpeg` | 1024 × 1536 | Retrato vertical limpio del chef ejecutivo en cocina, sin teléfono ni correo visibles. Recurso recomendado para la tarjeta pública del chef. |
+| `foto-Alejandra.jpeg` | 900 × 1600 | Retrato vertical limpio de Alejandra Pavón. Recurso recomendado para la tarjeta pública de la guía de ceremonia. |
 | `WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg` | 1220 × 1346 | Perfil editorial ampliado de Alejandra Pavón: terapeuta integral, coach de vida, acompañamiento de procesos de transformación y creadora del Método ALE. Ideal para la sección de personas. |
 | `WhatsApp Image 2026-11-27 at 12.48.34 PM.jpeg` | 1102 × 1427 | Perfil editorial del chef ejecutivo, especialista en carnes, parrilla y cocina a la brasa. Es una copia exacta de `WhatsApp Image 2026-11-27 at 12.18.27 PM (2).jpeg`; contiene teléfono y correo. |
 | `WhatsApp Image 2026-11-27 at 12.18.27 PM (2).jpeg` | 1102 × 1427 | Perfil profesional del chef. Contiene información de contacto; confirmar autorización antes de publicar. |

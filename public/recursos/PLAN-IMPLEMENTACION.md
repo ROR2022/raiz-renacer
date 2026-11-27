@@ -78,6 +78,7 @@ Cerrar las decisiones de contenido antes de modificar la UI o el esquema de dato
 - Seleccionar imágenes de espacio y personas.
 - Definir el poster del video.
 - Registrar `cena-detalles.jpeg` como lámina oficial de menú y maridaje.
+- Registrar `foto-Alejandra.jpeg` y `foto-Chef.jpeg` como retratos públicos canónicos.
 
 #### 0.2 Confirmar contenido oficial
 
@@ -178,6 +179,7 @@ Generar, cuando sea necesario:
 
 - Registrar `WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg` como perfil ampliado de Alejandra.
 - Registrar `WhatsApp Image 2026-11-27 at 12.48.34 PM.jpeg` como duplicado del perfil del chef.
+- Usar `foto-Alejandra.jpeg` y `foto-Chef.jpeg` en las tarjetas públicas.
 - Usar la versión de Alejandra para la tarjeta pública y para una vista ampliada de semblanza.
 - No publicar directamente la pieza del chef hasta confirmar autorización de teléfono y correo.
 - Extraer la información escrita de ambos perfiles como datos HTML administrables.

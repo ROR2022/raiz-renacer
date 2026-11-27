@@ -179,10 +179,11 @@ Recursos:
 - `WhatsApp Image 2026-11-27 at 12.18.59 PM.jpeg` ya contiene retratos de ambos y puede funcionar como referencia editorial.
 - `WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg` es el nuevo perfil editorial ampliado de Alejandra y debe ser la fuente principal para su semblanza.
 - `WhatsApp Image 2026-11-27 at 12.48.34 PM.jpeg` es un duplicado exacto del perfil profesional del chef existente.
+- `foto-Alejandra.jpeg` y `foto-Chef.jpeg` son los retratos limpios recomendados para las tarjetas públicas.
 - `WhatsApp Image 2026-11-27 at 12.18.27 PM (2).jpeg` contiene el perfil del chef.
 - `WhatsApp Image 2026-11-27 at 12.18.27 PM (1).jpeg` contiene el retrato de Alejandra.
 
-La tarjeta pública debe usar la imagen de perfil como apoyo y mostrar la semblanza como HTML accesible. Para Alejandra, el contenido debe incluir su trabajo como terapeuta integral y coach de vida, su acompañamiento de procesos de transformación y el Método ALE: Acepta, Localiza y Elige.
+La tarjeta pública debe usar `foto-Alejandra.jpeg` y `foto-Chef.jpeg` como retratos principales, y mostrar la semblanza como HTML accesible. Para Alejandra, el contenido debe incluir su trabajo como terapeuta integral y coach de vida, su acompañamiento de procesos de transformación y el Método ALE: Acepta, Localiza y Elige.
 
 La tarjeta pública no debe depender de una imagen que tenga información de contacto personal. Las dos versiones del perfil del chef contienen teléfono y correo; antes de publicarlas se debe confirmar autorización. Lo ideal es usar un recorte o retrato sin datos de contacto como imagen y mostrar solo la biografía aprobada como texto.
 
@@ -267,6 +268,8 @@ El texto principal del video debe existir también como texto HTML fuera del vid
 | `12.18.27 PM (2).jpeg` | Perfil del chef | Solo con autorización de datos |
 | `12.48.34 PM-2.jpeg` | Perfil de Alejandra | Semblanza profesional y Método ALE |
 | `12.48.34 PM.jpeg` | Perfil del chef | Duplicado exacto; contiene datos de contacto |
+| `foto-Alejandra.jpeg` | Personas | Retrato limpio vertical de Alejandra |
+| `foto-Chef.jpeg` | Personas | Retrato limpio vertical del chef |
 | Video `12.22.23 PM.mp4` | Bienvenida / narrativa | Mensaje audiovisual |
 
 ---

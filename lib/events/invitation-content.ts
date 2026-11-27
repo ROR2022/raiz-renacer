@@ -47,6 +47,16 @@ const defaults: Record<string, InvitationSectionContent> = {
     subtitle: "El espacio",
     body: "Una atmósfera íntima para contemplar, compartir y dejar que la experiencia suceda.",
   },
+  guide: {
+    title: "Alejandra Pavón",
+    subtitle: "Terapeuta integral y coach de vida",
+    body: "Acompaña procesos de transformación personal, emocional y espiritual. Es creadora del Método ALE: Acepta, Localiza y Elige.",
+  },
+  chef: {
+    title: "Chef Abraham L. Delgado",
+    subtitle: "Especialista en carnes, parrilla y cocina a la brasa",
+    body: "Chef ejecutivo con experiencia en restaurantes, festivales, formación gastronómica y desarrollo de menús.",
+  },
 }
 
 function mapSections(content: EventContent[]) {
@@ -63,24 +73,25 @@ function mapSections(content: EventContent[]) {
 
 export function buildInvitationContent(event: PublicEvent | null): InvitationContent {
   const raizRenacer = event ? isRaizRenacerEvent(event.event.name, event.event.slug) : true
+  const sections = mapSections(event?.content || [])
 
   return {
-    sections: mapSections(event?.content || []),
+    sections,
     menu: event?.menu?.length ? event.menu : [],
     people: raizRenacer
       ? [
           {
-            name: "Alejandra Pavón",
-            role: "Guía de ceremonias holísticas, terapeuta integral y coach de vida.",
-            bio: "Acompaña procesos de transformación personal, emocional y espiritual, integrando herramientas terapéuticas, sistémicas, emocionales y energéticas.",
+            name: sections.guide.title,
+            role: sections.guide.subtitle,
+            bio: sections.guide.body,
             methodLabel: "CREADORA DEL MÉTODO ALE",
             method: "Acepta · Localiza · Elige",
             quote: "No se trata solo de cambiar lo que vives, sino de transformar la manera en que eliges vivirlo.",
           },
           {
-            name: "Chef Abraham L. Delgado",
-            role: "Especialista en carnes, parrilla y cocina a la brasa.",
-            bio: "Experiencia en restaurantes, festivales, formación gastronómica y desarrollo de menús.",
+            name: sections.chef.title,
+            role: sections.chef.subtitle,
+            bio: sections.chef.body,
             methodLabel: "COCINA DE AUTOR",
             method: "Fuego · Técnica · Sabor",
           },

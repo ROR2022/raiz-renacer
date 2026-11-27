@@ -15,8 +15,8 @@ export const raizRenacerAssets = {
     resource("WhatsApp Image 2026-11-27 at 12.33.15 PM (1).jpeg"),
   ],
   people: {
-    alejandra: resource("WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg"),
-    chef: resource("WhatsApp Image 2026-11-27 at 12.33.16 PM (1).jpeg"),
+    alejandra: resource("foto-Alejandra.jpeg"),
+    chef: resource("foto-Chef.jpeg"),
   },
   space: [
     resource("WhatsApp Image 2026-11-27 at 12.18.27 PM.jpeg"),
