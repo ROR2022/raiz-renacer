@@ -39,7 +39,7 @@ export async function getGuests(): Promise<Guest[]> {
   const eventId = await getEventId()
   const { data, error } = await createSupabaseBrowserClient()
     .from("guests")
-    .select("id, full_name, public_token, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
+    .select("id, full_name, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
     .eq("event_id", eventId)
     .order("created_at", { ascending: false })
 
@@ -95,7 +95,7 @@ export async function updateGuest(id: string, data: Partial<GuestInput>): Promis
       updated_at: new Date().toISOString(),
     })
     .eq("id", id)
-    .select("id, full_name, public_token, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
+    .select("id, full_name, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
     .maybeSingle()
 
   if (error) throw new Error(`No se pudo actualizar el invitado: ${error.message}`)
