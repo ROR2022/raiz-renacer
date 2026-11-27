@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { submitPublicRsvp } from "@/lib/public-services"
+import { getPublicLocationLabel } from "@/lib/events/location"
 import type { PublicEvent } from "@/lib/events/types"
 import { defaultMusicUrl } from "./invitation-data"
 import type { InvitationGuest, RsvpState } from "./invitation-types"
@@ -7,7 +8,6 @@ import type { InvitationGuest, RsvpState } from "./invitation-types"
 export function useInvitationState({ event, guest }: { event: PublicEvent | null; guest: InvitationGuest | null }) {
   const [opened, setOpened] = useState(false)
   const [opening, setOpening] = useState(false)
-  const [locationRevealed, setLocationRevealed] = useState(false)
   const [rsvpState, setRsvpState] = useState<RsvpState>("idle")
   const [rsvpConfirmed, setRsvpConfirmed] = useState(false)
   const [reservationLink, setReservationLink] = useState<string | null>(null)
@@ -15,7 +15,7 @@ export function useInvitationState({ event, guest }: { event: PublicEvent | null
 
   const eventName = event?.event.name || "Raíz & Renacer"
   const eventSubtitle = event?.event.subtitle || "Alquimia de los sentidos"
-  const eventLocation = event?.event.location_label || "Ubicación secreta · Tepoztlán, Morelos"
+  const eventLocation = getPublicLocationLabel(event?.event.location_label)
   const eventDate = event?.event.event_date || "2026-12-19T19:00:00-06:00"
   const eventPrice = event?.event.price ? `$${event.event.price.toLocaleString("es-MX")} MXN` : "$2,500 MXN"
   const whatsappDisplay = event?.settings?.whatsapp_phone?.trim() || ""
@@ -65,12 +65,10 @@ export function useInvitationState({ event, guest }: { event: PublicEvent | null
   return {
     opened,
     opening,
-    locationRevealed,
     rsvpState,
     rsvpConfirmed,
     reservationLink,
     dishOpen,
-    setLocationRevealed,
     setDishOpen,
     openInvitation,
     handleRsvp,

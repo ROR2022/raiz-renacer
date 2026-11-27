@@ -24,6 +24,28 @@ export function BackgroundMusicPlayer({ started, musicUrl }: { started: boolean;
     }
   }, [started, playing, muted])
 
+  useEffect(() => {
+    const audio = document.querySelector<HTMLAudioElement>("#invitation-audio")
+    if (!audio) return
+
+    const pauseForVideo = () => {
+      audio.pause()
+      setPlaying(false)
+    }
+    const resumeAfterVideo = (event: Event) => {
+      const resumeMusic = (event as CustomEvent<{ resumeMusic?: boolean }>).detail?.resumeMusic
+      if (!resumeMusic) return
+      audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
+    }
+
+    window.addEventListener("invitation:video-play", pauseForVideo)
+    window.addEventListener("invitation:video-ended", resumeAfterVideo)
+    return () => {
+      window.removeEventListener("invitation:video-play", pauseForVideo)
+      window.removeEventListener("invitation:video-ended", resumeAfterVideo)
+    }
+  }, [])
+
   return (
     <>
       <audio

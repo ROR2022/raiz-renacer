@@ -45,10 +45,6 @@ export default function Invitation({ guest: initialGuest = null, event = null }:
             eventLocation={state.eventLocation}
             eventDate={state.eventDate}
             eventPrice={state.eventPrice}
-            guest={guest}
-            locationRevealed={state.locationRevealed}
-            canRevealLocation={guest?.status === "confirmed" || (state.rsvpState === "success" && state.rsvpConfirmed)}
-            onRevealLocation={() => state.setLocationRevealed(true)}
             content={content.sections.details}
           />
           <ExperienceSection content={content.sections.experience} imageUrl={raizRenacer ? raizRenacerAssets.concepts : undefined} />

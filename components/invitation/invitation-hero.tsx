@@ -18,7 +18,7 @@ export function InvitationHero({ eventName, eventSubtitle, eventLocation, eventD
       <Image src={imageUrl} alt="Experiencia gastronómica de Raíz y Renacer" fill priority className="hero-image" sizes="100vw" />
       <div className="hero-overlay" />
       <div className="hero-content">
-        <span className="eyebrow hero-date">{formattedDate.toUpperCase()} <i>·</i> {eventLocation.replace("Ubicación secreta · ", "")}</span>
+        <span className="eyebrow hero-date">{formattedDate.toUpperCase()} <i>·</i> {eventLocation}</span>
         <h1>{eventName}<span className="hero-period">.</span></h1>
         <p className="hero-subtitle">{eventSubtitle}</p>
         <div className="hero-rule" />
