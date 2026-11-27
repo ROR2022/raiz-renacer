@@ -3,8 +3,8 @@ const resource = (fileName: string) => `/recursos/${encodeURIComponent(fileName)
 export const raizRenacerAssets = {
   hero: resource("WhatsApp Image 2026-11-27 at 12.18.59 PM.jpeg"),
   welcome: resource("WhatsApp Image 2026-11-27 at 12.19.14 PM.jpeg"),
-  concepts: resource("WhatsApp Image 2026-11-27 at 12.22.13 PM.jpeg"),
-  itinerary: resource("raiz-renacer-tierra-renacer.png"),
+  concepts: resource("raiz-renacer-tierra-renacer.png"),
+  itinerary: resource("WhatsApp Image 2026-11-27 at 12.21.58 PM.jpeg"),
   flyer: resource("WhatsApp Image 2026-11-27 at 12.21.20 PM.jpeg"),
   menuDetails: resource("cena-detalles.jpeg"),
   video: resource("video03.mp4"),
