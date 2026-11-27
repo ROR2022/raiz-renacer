@@ -8,5 +8,5 @@ export default async function PassPage({ params }: { params: Promise<{ token: st
   const pass = await getPublicPassByToken(eventSlug, token)
   const passUrl = process.env.NEXT_PUBLIC_SITE_URL ? `${process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "")}/evento/${eventSlug}/pase/${token}` : `/evento/${eventSlug}/pase/${token}`
   const qrDataUrl = pass ? await QRCode.toDataURL(passUrl, { margin: 1, width: 220, color: { dark: "#1B120F", light: "#FFFFFF" } }) : undefined
-  return <GuestPass pass={pass} qrDataUrl={qrDataUrl} fallbackGuest={null} />
+  return <GuestPass pass={pass} qrDataUrl={qrDataUrl} passUrl={passUrl} fallbackGuest={null} />
 }
