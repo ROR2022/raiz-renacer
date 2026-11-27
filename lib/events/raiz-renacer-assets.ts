@@ -12,7 +12,7 @@ export const raizRenacerAssets = {
     resource("hummus01.jpeg"),
     resource("ravioli01.jpeg"),
     resource("WhatsApp Image 2026-11-27 at 12.33.16 PM.jpeg"),
-    resource("WhatsApp Image 2026-11-27 at 12.33.16 PM (2).jpeg"),
+    resource("WhatsApp Image 2026-11-27 at 12.33.16 PM (1).jpeg"),
   ],
   people: {
     alejandra: resource("foto-Alejandra.jpeg"),
