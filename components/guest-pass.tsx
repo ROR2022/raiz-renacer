@@ -1,0 +1,26 @@
+import Link from "next/link"
+import type { Guest } from "@/lib/guests"
+import type { PublicPassRecord } from "@/lib/events/types"
+import type { PublicEvent } from "@/lib/events/types"
+
+export default function GuestPass({
+  pass,
+  qrDataUrl,
+  fallbackGuest,
+  event,
+}: {
+  pass: PublicPassRecord | null
+  qrDataUrl?: string
+  fallbackGuest: Guest | null
+  event?: PublicEvent | null
+}) {
+  const guestName = pass?.full_name || fallbackGuest?.fullName
+  const isAvailable = pass
+    ? pass.pass_status === "active" && (pass.guest_status === "confirmed" || pass.guest_status === "checked_in")
+    : fallbackGuest?.status === "confirmed" || fallbackGuest?.status === "checked_in"
+
+  const eventName = event?.event.name || "Raíz & Renacer"
+  const eventDate = event?.event.event_date ? new Date(event.event.event_date).toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" }) : "19 de diciembre de 2026"
+  const eventLocation = event?.event.location_label || "Tepoztlán, Morelos"
+  return <main className="admin-login"><div className="pass-card">{guestName ? <>{isAvailable ? <><span className="eyebrow">MISTIK SOCIETY · INVITACIÓN PERSONAL</span>{qrDataUrl ? <img src={qrDataUrl} width={220} height={220} alt="Código QR del pase de acceso" style={{ display: "block", margin: "24px auto", background: "#fff", padding: 12 }} /> : <div className="fake-qr" aria-label="Código visual de pase digital"><i /></div>}<span className="eyebrow">{eventName}</span><h1 style={{ font: "400 35px var(--serif)", margin: "13px 0" }}>{guestName}</h1><span className={`status-badge status-${pass?.guest_status || fallbackGuest?.status}`}>{pass?.guest_status === "checked_in" || fallbackGuest?.status === "checked_in" ? "Ingresó" : "Confirmado"}</span><p>{eventDate}<br />{eventLocation}</p><p style={{ color: "#c79a5b" }}>{(pass?.allowed_companions ?? fallbackGuest?.allowedCompanions ?? 0) + 1} {(pass?.allowed_companions ?? fallbackGuest?.allowedCompanions ?? 0) === 0 ? "persona" : "personas"}</p><span className="guest-email">Presenta este pase al ingresar</span></> : <><span className="eyebrow">PASE NO DISPONIBLE</span><h1 style={{ font: "400 32px var(--serif)" }}>{pass?.pass_status === "used" || fallbackGuest?.status === "checked_in" ? "Este pase ya fue utilizado." : fallbackGuest?.status === "cancelled" ? "Esta invitación fue desactivada." : "Confirma tu asistencia para ver tu pase."}</h1></>}</> : <><span className="eyebrow">PASE NO DISPONIBLE</span><h1 style={{ font: "400 32px var(--serif)" }}>No encontramos esta invitación.</h1></>}<Link href="/" style={{ display: "block", marginTop: 25, color: "#c79a5b", fontSize: 10 }}>{eventName} · 2026</Link></div></main>
+}
