@@ -1,5 +1,6 @@
 import type { EventContent, EventMenuItem, PublicEvent } from "./types"
 import { isRaizRenacerEvent } from "./raiz-renacer-assets"
+import { menu as raizRenacerMenu } from "@/components/invitation/invitation-data"
 
 export type InvitationSectionContent = {
   title: string
@@ -73,11 +74,24 @@ function mapSections(content: EventContent[]) {
 
 export function buildInvitationContent(event: PublicEvent | null): InvitationContent {
   const raizRenacer = event ? isRaizRenacerEvent(event.event.name, event.event.slug) : true
-  const sections = mapSections(event?.content || [])
+  const mappedSections = mapSections(event?.content || [])
+  const sections = raizRenacer
+    ? { ...mappedSections, guide: defaults.guide, chef: defaults.chef }
+    : mappedSections
+  const officialMenu: EventMenuItem[] = raizRenacerMenu.map((item, index) => ({
+    id: `raiz-renacer-default-${index}`,
+    event_id: event?.event.id || "",
+    title: item.title,
+    description: item.description,
+    pairing: item.pairing,
+    image_asset_id: null,
+    sort_order: index + 1,
+    is_visible: true,
+  }))
 
   return {
     sections,
-    menu: event?.menu?.length ? event.menu : [],
+    menu: raizRenacer ? officialMenu : event?.menu || [],
     people: raizRenacer
       ? [
           {
