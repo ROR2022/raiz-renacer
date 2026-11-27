@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from "@/lib/supabase/server"
+import { getPublicLocationLabel } from "./location"
 import type { EventContent, EventMenuItem, EventRecord, EventSettings, PublicEvent, PublicGuestRecord, PublicPassRecord } from "./types"
 
 export async function getPublicEventBySlug(slug: string): Promise<PublicEvent | null> {
@@ -24,7 +25,10 @@ export async function getPublicEventBySlug(slug: string): Promise<PublicEvent | 
   if (menuResult.error) throw new Error(`No se pudo cargar el menú del evento: ${menuResult.error.message}`)
 
   return {
-    event,
+    event: {
+      ...event,
+      location_label: getPublicLocationLabel(event.location_label),
+    },
     settings: settingsResult.data,
     content: contentResult.data ?? [],
     menu: menuResult.data ?? [],
