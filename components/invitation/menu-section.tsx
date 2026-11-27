@@ -1,8 +1,20 @@
 import { ChevronDown } from "lucide-react"
-import { eventImages } from "@/lib/images"
 import { menu } from "./invitation-data"
+import type { EventMenuItem } from "@/lib/events/types"
+import { raizRenacerAssets } from "@/lib/events/raiz-renacer-assets"
 
-export function MenuSection({ dishOpen, onToggle }: { dishOpen: number | null; onToggle: (index: number) => void }) {
+export function MenuSection({ dishOpen, onToggle, items }: { dishOpen: number | null; onToggle: (index: number) => void; items?: EventMenuItem[] }) {
+  const dishes = items?.length ? items : menu.map((item, index) => ({
+    id: `default-${index}`,
+    event_id: "",
+    title: item.title,
+    description: item.description,
+    pairing: item.pairing,
+    image_asset_id: null,
+    sort_order: index,
+    is_visible: true,
+  }))
+
   return (
     <section className="menu-section section-pad">
       <div className="section-kicker"><span>05</span><span>EL MENÚ · UNA HISTORIA EN CUATRO TIEMPOS</span></div>
@@ -11,7 +23,7 @@ export function MenuSection({ dishOpen, onToggle }: { dishOpen: number | null; o
         <p>Un diálogo entre el fuego, la tierra y la memoria.</p>
       </div>
       <div className="menu-list">
-        {menu.map((dish, index) => (
+        {dishes.map((dish, index) => (
           <article className={`menu-item ${dishOpen === index ? "active" : ""}`} key={dish.title}>
             <button className="menu-toggle" aria-expanded={dishOpen === index} onClick={() => onToggle(dishOpen === index ? -1 : index)}>
               <span className="menu-number">0{index + 1}</span>
@@ -20,7 +32,7 @@ export function MenuSection({ dishOpen, onToggle }: { dishOpen: number | null; o
             </button>
             {dishOpen === index && (
               <div className="menu-detail">
-                <div className="dish-image" style={{ backgroundImage: `url(${eventImages.menuImages[index]})` }} role="img" aria-label={`Presentación de ${dish.title}`} />
+                <div className="dish-image" style={{ backgroundImage: `url(${raizRenacerAssets.menu[index] || raizRenacerAssets.menu[0]})` }} role="img" aria-label={`Presentación de ${dish.title}`} />
                 <div>
                   <p>{dish.description}</p>
                   <span className="eyebrow">MARIDAJE</span>

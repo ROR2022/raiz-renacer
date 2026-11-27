@@ -1,0 +1,85 @@
+import type { EventContent, EventMenuItem, PublicEvent } from "./types"
+import { isRaizRenacerEvent } from "./raiz-renacer-assets"
+
+export type InvitationSectionContent = {
+  title: string
+  subtitle: string
+  body: string
+}
+
+export type InvitationContent = {
+  sections: Record<string, InvitationSectionContent>
+  menu: EventMenuItem[]
+  people: Array<{
+    name: string
+    role: string
+    bio: string
+    imageUrl?: string
+    methodLabel?: string
+  }>
+}
+
+const defaults: Record<string, InvitationSectionContent> = {
+  welcome: {
+    title: "¿Cuándo fue la última vez que realmente saboreaste tu vida?",
+    subtitle: "El tiempo también se saborea",
+    body: "Entre pendientes y responsabilidades, a veces olvidamos disfrutar estar vivos. Antes de que termine el año, haz una pausa para honrar lo vivido, liberar lo que pesa, abrirte a recibir y volver a saborear la vida.",
+  },
+  details: {
+    title: "Una noche para volver al origen.",
+    subtitle: "El encuentro",
+    body: "Un espacio íntimo donde la naturaleza, el fuego y la mesa se encuentran.",
+  },
+  experience: {
+    title: "De la tierra al renacer.",
+    subtitle: "Un recorrido sensorial",
+    body: "Cada elemento de la velada ha sido elegido para invitarte a sentir. Un recorrido de tierra, fuego, sabores y transformación.",
+  },
+  itinerary: {
+    title: "Un viaje hacia el interior a través de los sentidos.",
+    subtitle: "Itinerario ceremonial",
+    body: "Honrar · Liberar · Recibir · Renacer",
+  },
+  space: {
+    title: "Un lugar para volver al origen.",
+    subtitle: "El espacio",
+    body: "Una atmósfera íntima para contemplar, compartir y dejar que la experiencia suceda.",
+  },
+}
+
+function mapSections(content: EventContent[]) {
+  return content.reduce<Record<string, InvitationSectionContent>>((result, item) => {
+    if (!item.section_key) return result
+    result[item.section_key] = {
+      title: item.title?.trim() || defaults[item.section_key]?.title || "",
+      subtitle: item.subtitle?.trim() || defaults[item.section_key]?.subtitle || "",
+      body: item.body?.trim() || defaults[item.section_key]?.body || "",
+    }
+    return result
+  }, { ...defaults })
+}
+
+export function buildInvitationContent(event: PublicEvent | null): InvitationContent {
+  const raizRenacer = event ? isRaizRenacerEvent(event.event.name, event.event.slug) : true
+
+  return {
+    sections: mapSections(event?.content || []),
+    menu: event?.menu?.length ? event.menu : [],
+    people: raizRenacer
+      ? [
+          {
+            name: "Alejandra Pavón",
+            role: "Guía de ceremonias holísticas, terapeuta integral y coach de vida.",
+            bio: "Creadora del Método ALE: Acepta, Localiza y Elige.",
+            methodLabel: "CREADORA DEL MÉTODO ALE",
+          },
+          {
+            name: "Chef Abraham L. Delgado",
+            role: "Especialista en carnes, parrilla y cocina a la brasa.",
+            bio: "Una propuesta gastronómica creada para recorrer la memoria, el fuego y el sabor.",
+            methodLabel: "COCINA DE AUTOR",
+          },
+        ]
+      : [],
+  }
+}

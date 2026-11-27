@@ -1,6 +1,7 @@
 import { CalendarDays, Clock3, MapPin, UtensilsCrossed, ArrowUpRight } from "lucide-react"
 import type { InvitationGuest } from "./invitation-types"
 import { EventCountdown } from "./event-countdown"
+import type { InvitationSectionContent } from "@/lib/events/invitation-content"
 
 export function EventDetails({
   eventLocation,
@@ -10,6 +11,7 @@ export function EventDetails({
   locationRevealed,
   canRevealLocation,
   onRevealLocation,
+  content,
 }: {
   eventLocation: string
   eventDate: string
@@ -18,16 +20,25 @@ export function EventDetails({
   locationRevealed: boolean
   canRevealLocation: boolean
   onRevealLocation: () => void
+  content: InvitationSectionContent
 }) {
+  const date = new Date(eventDate)
+  const formattedDate = Number.isNaN(date.getTime())
+    ? eventDate
+    : new Intl.DateTimeFormat("es-MX", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Mexico_City" }).format(date)
+  const formattedTime = Number.isNaN(date.getTime())
+    ? ""
+    : new Intl.DateTimeFormat("es-MX", { hour: "numeric", minute: "2-digit", timeZone: "America/Mexico_City" }).format(date)
+
   return (
     <section className="event-details section-pad" id="detalles">
       <div className="section-kicker"><span>02</span><span>EL ENCUENTRO</span></div>
       <div className="details-heading">
-        <h2>Una noche para<br /><em>volver al origen.</em></h2>
-        <p>Un espacio íntimo donde la naturaleza, el fuego y la mesa se encuentran.</p>
+        <h2>{content.title}</h2>
+        <p>{content.body}</p>
       </div>
       <div className="details-grid">
-        <article><CalendarDays /><span>FECHA</span><strong>19 de diciembre<br />de 2026</strong></article>
+        <article><CalendarDays /><span>FECHA</span>        <strong>{formattedDate}<br />{formattedTime}</strong></article>
         <article>
           <MapPin />
           <span>DESTINO</span>
