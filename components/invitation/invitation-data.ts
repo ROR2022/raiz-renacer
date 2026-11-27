@@ -21,21 +21,21 @@ export const menu = [
   {
     title: "De la tierra",
     description: "Hummus de habas verdes con tostadas de maíz criollo.",
-    pairing: "Brote · Gin, pepino, limón y soda.",
+    pairing: "Gin, pepino, limón eureka y syrup de lemongrass.",
   },
   {
     title: "Del fuego al maíz",
     description: "Ravioli de hongos y pork belly con salsa de betabel ahumado.",
-    pairing: "Tierra · Jerez fino y manzana verde.",
+    pairing: "Jerez, manzana verde, miel de agave y limón eureka.",
   },
   {
     title: "Cordero o salmón glaseado",
-    description: "Con puré de higo tatemado, queso feta y brotes de huerto.",
-    pairing: "Fuego · Tequila blanco, jerez fino, toronja y granada.",
+    description: "Cordero a las brasas o salmón glaseado con higo tatemado, queso feta y brotes del huerto.",
+    pairing: "Tequila blanco, toronja, limón eureka y soda de albahaca.",
   },
   {
-    title: "Tarta de queso cremosa",
-    description: "En hoja de tomatillo y chutney de dátil.",
-    pairing: "Renacer · Espresso, Licor 43 y maíz tostado.",
+    title: "Tarta de elote con queso",
+    description: "Tarta de elote con queso en hoja de totomoxtle.",
+    pairing: "Espresso, Licor 43 y jarabe de maíz tostado.",
   },
 ]

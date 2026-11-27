@@ -1,9 +1,10 @@
-import { ChevronDown } from "lucide-react"
+import { ChevronDown, ArrowUpRight } from "lucide-react"
+import Image from "next/image"
 import { menu } from "./invitation-data"
 import type { EventMenuItem } from "@/lib/events/types"
 import { raizRenacerAssets } from "@/lib/events/raiz-renacer-assets"
 
-export function MenuSection({ dishOpen, onToggle, items }: { dishOpen: number | null; onToggle: (index: number) => void; items?: EventMenuItem[] }) {
+export function MenuSection({ dishOpen, onToggle, items, menuImage }: { dishOpen: number | null; onToggle: (index: number) => void; items?: EventMenuItem[]; menuImage?: string }) {
   const dishes = items?.length ? items : menu.map((item, index) => ({
     id: `default-${index}`,
     event_id: "",
@@ -43,6 +44,12 @@ export function MenuSection({ dishOpen, onToggle, items }: { dishOpen: number | 
           </article>
         ))}
       </div>
+      {menuImage && (
+        <a className="menu-poster" href={menuImage} target="_blank" rel="noreferrer" aria-label="Abrir menú y maridaje completo">
+          <Image src={menuImage} alt="Menú y maridaje de la cena ceremonial Raíz y Renacer" fill sizes="(max-width: 800px) 100vw, 70vw" />
+          <span>Ver menú y maridaje completo <ArrowUpRight size={14} /></span>
+        </a>
+      )}
     </section>
   )
 }

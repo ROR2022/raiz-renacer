@@ -197,27 +197,31 @@ Esta sección debe vender la sensación del lugar, no revelar información priva
 
 ### I. Menú: convertir los cuatro tiempos en una exploración
 
+El nuevo recurso `cena-detalles.jpeg` debe ser la referencia visual oficial del menú. Puede mostrarse después del acordeón de platillos como una lámina ampliable, pero la información debe seguir existiendo como HTML.
+
 El menú debe utilizar datos de `event_menu_items`, con imagen propia por platillo:
 
 1. **De la tierra**
    - Hummus de habas con tostada de maíz criollo y brotes del huerto.
-   - Maridaje: gin, pepino, limón eureka y lemongrass.
+   - Maridaje: gin, pepino, limón eureka y syrup de lemongrass.
    - Imagen sugerida: plato de entrada o una imagen de cocina/huerto.
 
 2. **Del fuego al maíz**
    - Ravioli de hongos y pork belly con betabel ahumado.
-   - Maridaje: cóctel de jerez, manzana verde, miel de agave y limón eureka.
+   - Maridaje: jerez, manzana verde, miel de agave y limón eureka.
    - Imagen sugerida: composición de fuego o preparación a la parrilla.
 
 3. **Cordero o salmón glaseado**
    - Cordero a las brasas o salmón glaseado, higo tatemado, queso feta y brotes.
-   - Maridaje: tequila cristalino, toronja, miel de agave y sal de jamaica.
+   - Maridaje: tequila blanco, toronja, limón eureka y soda de albahaca.
    - Imagen sugerida: `WhatsApp Image 2026-11-27 at 12.33.16 PM.jpeg` o `WhatsApp Image 2026-11-27 at 12.33.16 PM (2).jpeg`.
 
 4. **Tarta de queso cremosa**
-   - Tarta en hoja de totomoxtle con chutney de dátil.
-   - Maridaje: carajillo con maíz tostado y naranja.
+   - Tarta de elote con queso en hoja de totomoxtle.
+   - Maridaje: espresso, Licor 43 y jarabe de maíz tostado.
    - Imagen sugerida: `WhatsApp Image 2026-11-27 at 12.33.15 PM (1).jpeg`.
+
+La lámina también comunica que se trata de una cena ceremonial de cierre de año, con cupo exclusivo de 20 personas y llamado a reservar. Estos datos deben modelarse como contenido operativo o editorial, no depender únicamente de la imagen.
 
 El componente actual de menú ya tiene interacción desplegable. La prioridad es reemplazar el arreglo estático por `event.menu` y resolver las imágenes mediante `image_asset_id` o una configuración de assets por evento.
 
@@ -257,6 +261,7 @@ El texto principal del video debe existir también como texto HTML fuera del vid
 | `12.33.16 PM (3).jpeg` | Miniatura | Preparación en parrilla |
 | `12.33.15 PM.jpeg` | Fuego / ritual | Parrilla dramática |
 | `12.33.15 PM (1).jpeg` | Menú | Postre de totomoxtle |
+| `cena-detalles.jpeg` | Menú y maridaje | Lámina vertical oficial con los cuatro tiempos, bebidas, fecha, ubicación y cupo |
 | `12.18.27 PM.jpeg` | Espacio | Sala y vista panorámica |
 | `12.18.27 PM (1).jpeg` | Espacio / ubicación | Terraza y montañas |
 | `12.18.27 PM (2).jpeg` | Perfil del chef | Solo con autorización de datos |

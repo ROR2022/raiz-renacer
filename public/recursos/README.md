@@ -13,6 +13,7 @@ Recursos reunidos para la experiencia **Raíz & Renacer: Alquimia de los sentido
 
 | Archivo | Dimensiones | Descripción / posible uso |
 |---|---:|---|
+| `cena-detalles.jpeg` | 900 × 1600 | Lámina vertical oficial de menú y maridaje. Incluye los cuatro tiempos, bebidas, fecha del evento, Tepoztlán, cupo exclusivo de 20 personas y llamado a reservar. Ideal como complemento visual de la sección de menú. |
 | `WhatsApp Image 2026-11-27 at 12.33.16 PM.jpeg` | 1536 × 1024 | Rack de cordero emplatado, ambiente oscuro con velas y flores. Ideal para hero o sección gastronómica. |
 | `WhatsApp Image 2026-11-27 at 12.33.16 PM (1).jpeg` | 1448 × 1086 | Rack de cordero a la parrilla con humo, elote y chile. Ideal para sección de fuego o menú. |
 | `WhatsApp Image 2026-11-27 at 12.33.16 PM (2).jpeg` | 1600 × 1062 | Cordero emplatado en ambiente exterior. Ideal para galería o menú. |
@@ -60,6 +61,22 @@ Recursos reunidos para la experiencia **Raíz & Renacer: Alquimia de los sentido
 - Experiencia como instructor y juez gastronómico.
 - Habilidades: cocina a la brasa, cortes finos, gastronomía mexicana y contemporánea, gestión de restaurantes y desarrollo de menús.
 - La pieza incluye teléfono y correo; no deben publicarse desde la imagen sin autorización explícita.
+
+## Información oficial identificada en `cena-detalles.jpeg`
+
+- Encabezado: **Menú & Maridaje**.
+- Primer tiempo: hummus de habas con tostada de maíz criollo y brotes del huerto.
+- Maridaje: gin, pepino, limón eureka y syrup de lemongrass.
+- Segundo tiempo: ravioli de hongos y pork belly con betabel ahumado.
+- Maridaje: jerez, manzana verde, miel de agave y limón eureka.
+- Tercer tiempo: cordero a las brasas o salmón glaseado con higo tatemado, queso feta y brotes del huerto.
+- Maridaje: tequila blanco, toronja, limón eureka y soda de albahaca.
+- Cuarto tiempo: tarta de elote con queso en hoja de totomoxtle.
+- Maridaje: espresso, Licor 43 y jarabe de maíz tostado.
+- Fecha: 19 de diciembre de 2026.
+- Ubicación: Tepoztlán, Morelos.
+- Aforo indicado: cupo exclusivo de 20 personas.
+- CTA visual: “Reserva tu experiencia”.
 
 ## Video
 

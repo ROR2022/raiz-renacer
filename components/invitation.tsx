@@ -58,7 +58,7 @@ export default function Invitation({ guest: initialGuest = null, event = null }:
             { src: raizRenacerAssets.space[0], alt: "Terraza con vista a las montañas de Tepoztlán", caption: "Un espacio para contemplar y compartir." },
             { src: raizRenacerAssets.space[1], alt: "Sala exterior con vista panorámica", caption: "La naturaleza como parte de la experiencia." },
           ]} />}
-          <MenuSection items={content.menu} dishOpen={state.dishOpen} onToggle={index => state.setDishOpen(index < 0 ? null : index)} />
+          <MenuSection menuImage={raizRenacer ? raizRenacerAssets.menuDetails : undefined} items={content.menu} dishOpen={state.dishOpen} onToggle={index => state.setDishOpen(index < 0 ? null : index)} />
           <RsvpSection
             event={event}
             guest={guest}

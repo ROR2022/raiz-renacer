@@ -6,6 +6,7 @@ export const raizRenacerAssets = {
   concepts: resource("WhatsApp Image 2026-11-27 at 12.22.13 PM.jpeg"),
   itinerary: resource("WhatsApp Image 2026-11-27 at 12.21.58 PM.jpeg"),
   flyer: resource("WhatsApp Image 2026-11-27 at 12.21.20 PM.jpeg"),
+  menuDetails: resource("cena-detalles.jpeg"),
   video: resource("WhatsApp Video 2026-11-27 at 12.22.23 PM.mp4"),
   menu: [
     resource("WhatsApp Image 2026-11-27 at 12.33.16 PM (3).jpeg"),

@@ -77,6 +77,7 @@ Cerrar las decisiones de contenido antes de modificar la UI o el esquema de dato
 - Seleccionar una imagen por platillo.
 - Seleccionar imágenes de espacio y personas.
 - Definir el poster del video.
+- Registrar `cena-detalles.jpeg` como lámina oficial de menú y maridaje.
 
 #### 0.2 Confirmar contenido oficial
 
@@ -181,6 +182,14 @@ Generar, cuando sea necesario:
 - No publicar directamente la pieza del chef hasta confirmar autorización de teléfono y correo.
 - Extraer la información escrita de ambos perfiles como datos HTML administrables.
 
+#### 1.5 Normalizar menú y maridajes
+
+- Registrar `cena-detalles.jpeg` como asset de propósito `menu_details`.
+- Actualizar los cuatro platillos y maridajes con el contenido de la nueva lámina.
+- Guardar “cupo exclusivo de 20 personas” como dato del evento, no solo como texto de imagen.
+- Mostrar la lámina como complemento visual ampliable después del menú HTML.
+- Mantener una sola fuente canónica para evitar diferencias entre la imagen y el contenido accesible.
+
 ### Archivos probables
 
 - `lib/events/raiz-renacer-assets.ts`
@@ -217,6 +226,7 @@ Crear tipos para:
 - menú.
 - perfiles editoriales de personas;
 - frase o método destacado de cada persona.
+- lámina de menú y maridajes.
 
 Archivo sugerido:
 
@@ -490,6 +500,8 @@ La tabla debe permitir guardar la semblanza completa y una frase destacada sin i
 
 Usar `event_menu_items` en lugar de `menu` estático.
 
+La nueva imagen `cena-detalles.jpeg` debe aparecer como complemento visual del menú, no como sustituto del contenido HTML.
+
 ### Cambios
 
 Modificar:
@@ -533,6 +545,9 @@ Registrar cuatro items:
 - Un platillo sin imagen sigue mostrando descripción y maridaje.
 - El acordeón mantiene `aria-expanded`.
 - Las imágenes cargan correctamente en móvil.
+- La lámina oficial de menú se puede abrir en tamaño completo.
+- El texto HTML coincide con los cuatro tiempos y maridajes de `cena-detalles.jpeg`.
+- El cupo exclusivo de 20 personas aparece como dato del evento.
 
 ---
 
