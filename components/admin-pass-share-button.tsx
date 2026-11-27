@@ -44,7 +44,7 @@ export function AdminPassShareButton({ guestId, guestName }: { guestId: string; 
   }
 
   return (
-    <button type="button" aria-label={`Compartir QR y enlace de ${guestName} por WhatsApp`} onClick={sharePass} disabled={loading}>
+    <button type="button" title={`Compartir QR y enlace de ${guestName} por WhatsApp`} aria-label={`Compartir QR y enlace de ${guestName} por WhatsApp`} onClick={sharePass} disabled={loading}>
       <MessageCircle size={13} />
     </button>
   )
