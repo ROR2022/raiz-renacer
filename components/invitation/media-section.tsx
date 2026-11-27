@@ -81,7 +81,7 @@ export function MediaSection({ videoUrl }: { videoUrl: string }) {
           <p>Una mesa preparada, una montaña al fondo y una noche para volver al presente.</p>
         </div>
         <div className="media-video-wrap media-video-preview">
-          <img className="media-video-poster" src="/recursos/WhatsApp%20Image%202026-11-27%20at%2012.19.14%20PM.jpeg" alt="" />
+          <img className="media-video-poster" src="/recursos/bienvenida-raiz-renacer.jpeg" alt="" />
           <button type="button" className="media-hint" onClick={openVideo} aria-label="Reproducir video">
             <Play size={12} /> Reproducir video <Maximize2 size={12} />
           </button>

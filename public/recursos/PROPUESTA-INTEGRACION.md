@@ -79,8 +79,8 @@ Usar como imagen principal una composición gastronómica o editorial que tenga 
 
 Alternativas:
 
-- `WhatsApp Image 2026-11-27 at 12.19.14 PM.jpeg` para un hero editorial de campaña.
-- `WhatsApp Image 2026-11-27 at 12.33.16 PM.jpeg` para una entrada gastronómica más visual.
+- `bienvenida-raiz-renacer.jpeg` para un hero editorial de campaña.
+- `menu-cordero-brasa.jpeg` para una entrada gastronómica más visual.
 
 Contenido del hero:
 
@@ -100,7 +100,7 @@ Mantener la pregunta:
 
 Integrar:
 
-- `WhatsApp Image 2026-11-27 at 12.19.14 PM.jpeg` como pieza editorial o fondo de apoyo.
+- `bienvenida-raiz-renacer.jpeg` como pieza editorial o fondo de apoyo.
 - Las cuatro frases:
   - Honrar lo vivido.
   - Liberar lo que pesa.
@@ -128,7 +128,7 @@ Imagen de referencia:
 
 - `WhatsApp Image 2026-11-27 at 12.40.00 PM.jpeg`
 
-Esta imagen es idéntica a `WhatsApp Image 2026-11-27 at 12.21.20 PM.jpeg`. Debe conservarse catalogada, pero para la interfaz conviene elegir un solo archivo canónico para no duplicar descargas.
+Esta imagen es idéntica a `flyer-raiz-renacer.jpeg`. Debe conservarse catalogada, pero para la interfaz conviene elegir un solo archivo canónico para no duplicar descargas.
 
 ### E. Recorrido sensorial: explicar la ceremonia
 
@@ -163,7 +163,7 @@ Agregar una sección específica de itinerario, preferentemente después del rec
 
 Fuente visual:
 
-- `WhatsApp Image 2026-11-27 at 12.21.58 PM.jpeg`
+- `itinerario-ceremonial.jpeg`
 
 La aplicación debe renderizar el itinerario como HTML estructurado y utilizar la imagen como apoyo opcional o visor ampliable. Así el contenido se puede leer en móvil, indexar, traducir y actualizar desde administración.
 
@@ -179,11 +179,11 @@ Recursos:
 - `WhatsApp Image 2026-11-27 at 12.18.59 PM.jpeg` ya contiene retratos de ambos y puede funcionar como referencia editorial.
 - `WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg` es el nuevo perfil editorial ampliado de Alejandra y debe ser la fuente principal para su semblanza.
 - `WhatsApp Image 2026-11-27 at 12.48.34 PM.jpeg` es un duplicado exacto del perfil profesional del chef existente.
-- `foto-Alejandra.jpeg` y `foto-Chef.jpeg` son los retratos limpios recomendados para las tarjetas públicas.
+- `perfil-alejandra.jpeg` y `perfil-chef-abraham.jpeg` son los retratos limpios recomendados para las tarjetas públicas.
 - `WhatsApp Image 2026-11-27 at 12.18.27 PM (2).jpeg` contiene el perfil del chef.
-- `WhatsApp Image 2026-11-27 at 12.18.27 PM (1).jpeg` contiene el retrato de Alejandra.
+- `espacio-terraza-02.jpeg` contiene el retrato de Alejandra.
 
-La tarjeta pública debe usar `foto-Alejandra.jpeg` y `foto-Chef.jpeg` como retratos principales, y mostrar la semblanza como HTML accesible. Para Alejandra, el contenido debe incluir su trabajo como terapeuta integral y coach de vida, su acompañamiento de procesos de transformación y el Método ALE: Acepta, Localiza y Elige.
+La tarjeta pública debe usar `perfil-alejandra.jpeg` y `perfil-chef-abraham.jpeg` como retratos principales, y mostrar la semblanza como HTML accesible. Para Alejandra, el contenido debe incluir su trabajo como terapeuta integral y coach de vida, su acompañamiento de procesos de transformación y el Método ALE: Acepta, Localiza y Elige.
 
 La tarjeta pública no debe depender de una imagen que tenga información de contacto personal. Las dos versiones del perfil del chef contienen teléfono y correo; antes de publicarlas se debe confirmar autorización. Lo ideal es usar un recorte o retrato sin datos de contacto como imagen y mostrar solo la biografía aprobada como texto.
 
@@ -191,14 +191,14 @@ La tarjeta pública no debe depender de una imagen que tenga información de con
 
 Crear una sección breve de ambiente y ubicación con:
 
-- `WhatsApp Image 2026-11-27 at 12.18.27 PM.jpeg` — sala/terraza con vista.
-- `WhatsApp Image 2026-11-27 at 12.18.27 PM (1).jpeg` — terraza y montañas.
+- `espacio-terraza-01.jpeg` — sala/terraza con vista.
+- `espacio-terraza-02.jpeg` — terraza y montañas.
 
 Esta sección debe vender la sensación del lugar, no revelar información privada antes de la condición definida para el evento. Si la ubicación es secreta, las imágenes deben evitar señales que identifiquen la dirección exacta antes del RSVP.
 
 ### I. Menú: convertir los cuatro tiempos en una exploración
 
-El nuevo recurso `cena-detalles.jpeg` debe ser la referencia visual oficial del menú. Puede mostrarse después del acordeón de platillos como una lámina ampliable, pero la información debe seguir existiendo como HTML.
+El nuevo recurso `menu-completo-raiz-renacer.jpeg` debe ser la referencia visual oficial del menú. Puede mostrarse después del acordeón de platillos como una lámina ampliable, pero la información debe seguir existiendo como HTML.
 
 El menú debe utilizar datos de `event_menu_items`, con imagen propia por platillo:
 
@@ -215,7 +215,7 @@ El menú debe utilizar datos de `event_menu_items`, con imagen propia por platil
 3. **Cordero o salmón glaseado**
    - Cordero a las brasas o salmón glaseado, higo tatemado, queso feta y brotes.
    - Maridaje: tequila blanco, toronja, limón eureka y soda de albahaca.
-   - Imagen sugerida: `WhatsApp Image 2026-11-27 at 12.33.16 PM.jpeg` o `WhatsApp Image 2026-11-27 at 12.33.16 PM (2).jpeg`.
+   - Imagen sugerida: `menu-cordero-brasa.jpeg` o `WhatsApp Image 2026-11-27 at 12.33.16 PM (2).jpeg`.
 
 4. **Tarta de queso cremosa**
    - Tarta de elote con queso en hoja de totomoxtle.
@@ -262,14 +262,14 @@ El texto principal del video debe existir también como texto HTML fuera del vid
 | `12.33.16 PM (3).jpeg` | Miniatura | Preparación en parrilla |
 | `12.33.15 PM.jpeg` | Fuego / ritual | Parrilla dramática |
 | `12.33.15 PM (1).jpeg` | Menú | Postre de totomoxtle |
-| `cena-detalles.jpeg` | Menú y maridaje | Lámina vertical oficial con los cuatro tiempos, bebidas, fecha, ubicación y cupo |
+| `menu-completo-raiz-renacer.jpeg` | Menú y maridaje | Lámina vertical oficial con los cuatro tiempos, bebidas, fecha, ubicación y cupo |
 | `12.18.27 PM.jpeg` | Espacio | Sala y vista panorámica |
 | `12.18.27 PM (1).jpeg` | Espacio / ubicación | Terraza y montañas |
 | `12.18.27 PM (2).jpeg` | Perfil del chef | Solo con autorización de datos |
 | `12.48.34 PM-2.jpeg` | Perfil de Alejandra | Semblanza profesional y Método ALE |
 | `12.48.34 PM.jpeg` | Perfil del chef | Duplicado exacto; contiene datos de contacto |
-| `foto-Alejandra.jpeg` | Personas | Retrato limpio vertical de Alejandra |
-| `foto-Chef.jpeg` | Personas | Retrato limpio vertical del chef |
+| `perfil-alejandra.jpeg` | Personas | Retrato limpio vertical de Alejandra |
+| `perfil-chef-abraham.jpeg` | Personas | Retrato limpio vertical del chef |
 | Video `12.22.23 PM.mp4` | Bienvenida / narrativa | Mensaje audiovisual |
 
 ---
@@ -539,3 +539,4 @@ La primera implementación debe concentrarse en la experiencia de Raíz & Renace
 4. Optimizar imágenes y validar móvil.
 
 Así se obtiene una invitación visualmente completa en el corto plazo sin sacrificar la capacidad multi-evento que ya tiene el proyecto.
+

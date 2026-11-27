@@ -2,25 +2,25 @@ const resource = (fileName: string) => `/recursos/${encodeURIComponent(fileName)
 
 export const raizRenacerAssets = {
   hero: resource("raiz-renacer-hero.png"),
-  welcome: resource("WhatsApp Image 2026-11-27 at 12.19.14 PM.jpeg"),
+  welcome: resource("bienvenida-raiz-renacer.jpeg"),
   concepts: resource("raiz-renacer-tierra-renacer.png"),
-  itinerary: resource("WhatsApp Image 2026-11-27 at 12.21.58 PM.jpeg"),
-  flyer: resource("WhatsApp Image 2026-11-27 at 12.21.20 PM.jpeg"),
-  menuDetails: resource("cena-detalles.jpeg"),
-  video: resource("video03.mp4"),
+  itinerary: resource("itinerario-ceremonial.jpeg"),
+  flyer: resource("flyer-raiz-renacer.jpeg"),
+  menuDetails: resource("menu-completo-raiz-renacer.jpeg"),
+  video: resource("video-ritual-raiz-renacer.mp4"),
   menu: [
     resource("hummus01.jpeg"),
     resource("ravioli01.jpeg"),
-    resource("WhatsApp Image 2026-11-27 at 12.33.16 PM.jpeg"),
-    resource("WhatsApp Image 2026-11-27 at 12.33.16 PM (1).jpeg"),
+    resource("menu-cordero-brasa.jpeg"),
+    resource("menu-tarta-elote.jpeg"),
   ],
   people: {
-    alejandra: resource("foto-Alejandra.jpeg"),
-    chef: resource("foto-Chef.jpeg"),
+    alejandra: resource("perfil-alejandra.jpeg"),
+    chef: resource("perfil-chef-abraham.jpeg"),
   },
   space: [
-    resource("WhatsApp Image 2026-11-27 at 12.18.27 PM.jpeg"),
-    resource("WhatsApp Image 2026-11-27 at 12.18.27 PM (1).jpeg"),
+    resource("espacio-terraza-01.jpeg"),
+    resource("espacio-terraza-02.jpeg"),
   ],
 } as const
 

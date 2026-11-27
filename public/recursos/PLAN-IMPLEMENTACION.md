@@ -71,14 +71,14 @@ Cerrar las decisiones de contenido antes de modificar la UI o el esquema de dato
 #### 0.1 Definir recursos canónicos
 
 - Elegir una sola versión del flyer:
-  - recomendada: `WhatsApp Image 2026-11-27 at 12.21.20 PM.jpeg`;
+  - recomendada: `flyer-raiz-renacer.jpeg`;
   - conservar `12.40.00 PM.jpeg` catalogada como duplicado.
 - Seleccionar la imagen definitiva del hero.
 - Seleccionar una imagen por platillo.
 - Seleccionar imágenes de espacio y personas.
 - Definir el poster del video.
-- Registrar `cena-detalles.jpeg` como lámina oficial de menú y maridaje.
-- Registrar `foto-Alejandra.jpeg` y `foto-Chef.jpeg` como retratos públicos canónicos.
+- Registrar `menu-completo-raiz-renacer.jpeg` como lámina oficial de menú y maridaje.
+- Registrar `perfil-alejandra.jpeg` y `perfil-chef-abraham.jpeg` como retratos públicos canónicos.
 
 #### 0.2 Confirmar contenido oficial
 
@@ -179,14 +179,14 @@ Generar, cuando sea necesario:
 
 - Registrar `WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg` como perfil ampliado de Alejandra.
 - Registrar `WhatsApp Image 2026-11-27 at 12.48.34 PM.jpeg` como duplicado del perfil del chef.
-- Usar `foto-Alejandra.jpeg` y `foto-Chef.jpeg` en las tarjetas públicas.
+- Usar `perfil-alejandra.jpeg` y `perfil-chef-abraham.jpeg` en las tarjetas públicas.
 - Usar la versión de Alejandra para la tarjeta pública y para una vista ampliada de semblanza.
 - No publicar directamente la pieza del chef hasta confirmar autorización de teléfono y correo.
 - Extraer la información escrita de ambos perfiles como datos HTML administrables.
 
 #### 1.5 Normalizar menú y maridajes
 
-- Registrar `cena-detalles.jpeg` como asset de propósito `menu_details`.
+- Registrar `menu-completo-raiz-renacer.jpeg` como asset de propósito `menu_details`.
 - Actualizar los cuatro platillos y maridajes con el contenido de la nueva lámina.
 - Guardar “cupo exclusivo de 20 personas” como dato del evento, no solo como texto de imagen.
 - Mostrar la lámina como complemento visual ampliable después del menú HTML.
@@ -502,7 +502,7 @@ La tabla debe permitir guardar la semblanza completa y una frase destacada sin i
 
 Usar `event_menu_items` en lugar de `menu` estático.
 
-La nueva imagen `cena-detalles.jpeg` debe aparecer como complemento visual del menú, no como sustituto del contenido HTML.
+La nueva imagen `menu-completo-raiz-renacer.jpeg` debe aparecer como complemento visual del menú, no como sustituto del contenido HTML.
 
 ### Cambios
 
@@ -548,7 +548,7 @@ Registrar cuatro items:
 - El acordeón mantiene `aria-expanded`.
 - Las imágenes cargan correctamente en móvil.
 - La lámina oficial de menú se puede abrir en tamaño completo.
-- El texto HTML coincide con los cuatro tiempos y maridajes de `cena-detalles.jpeg`.
+- El texto HTML coincide con los cuatro tiempos y maridajes de `menu-completo-raiz-renacer.jpeg`.
 - El cupo exclusivo de 20 personas aparece como dato del evento.
 
 ---
@@ -836,3 +836,4 @@ Cada commit debe pasar typecheck y no debe mezclar cambios de contenido con migr
 La implementación estará terminada cuando un administrador pueda configurar Raíz & Renacer desde sus datos de evento, assets y contenido, y un invitado pueda recorrer la experiencia completa sin encontrar textos o imágenes incorrectos, enlaces rotos, información privada no autorizada ni diferencias críticas entre escritorio y móvil.
 
 La primera entrega no necesita resolver todo el CMS. Debe priorizar una experiencia pública completa y sólida, usando el modelo actual de eventos como base y dejando las tablas administrativas preparadas para la siguiente iteración.
+
