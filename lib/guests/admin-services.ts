@@ -128,6 +128,14 @@ export async function approveReservation(id: string, note?: string): Promise<voi
   if (error) throw new Error(`No se pudo aprobar la reservación: ${error.message}`)
 }
 
+export async function reopenReservation(id: string, note?: string): Promise<void> {
+  const { error } = await createSupabaseBrowserClient().rpc("reopen_guest_reservation", {
+    p_guest_id: id,
+    p_admin_note: note || null,
+  })
+  if (error) throw new Error(`No se pudo reabrir el pago: ${error.message}`)
+}
+
 export async function markReservationSeen(id: string): Promise<void> {
   const { error } = await createSupabaseBrowserClient().rpc("mark_guest_reservation_seen", { p_guest_id: id })
   if (error) throw new Error(`No se pudo actualizar la reservación: ${error.message}`)
