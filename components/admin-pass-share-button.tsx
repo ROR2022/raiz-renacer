@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { MessageCircle } from "lucide-react"
+import { Share2 } from "lucide-react"
 import QRCode from "qrcode"
 import { createGuestPass } from "@/lib/guests/admin-services"
 
@@ -45,7 +45,7 @@ export function AdminPassShareButton({ guestId, guestName }: { guestId: string; 
 
   return (
     <button type="button" title={`Compartir QR y enlace de ${guestName} por WhatsApp`} aria-label={`Compartir QR y enlace de ${guestName} por WhatsApp`} onClick={sharePass} disabled={loading}>
-      <MessageCircle size={13} />
+      <Share2 size={13} />
     </button>
   )
 }
