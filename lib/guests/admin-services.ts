@@ -29,7 +29,7 @@ function mapGuest(row: Record<string, unknown>): Guest {
     reviewedAt: typeof row.reservation_reviewed_at === "string" ? row.reservation_reviewed_at : undefined,
     adminNote: typeof row.reservation_admin_note === "string" ? row.reservation_admin_note : undefined,
     adminSeenAt: typeof row.reservation_admin_seen_at === "string" ? row.reservation_admin_seen_at : undefined,
-    publicToken: "",
+    publicToken: typeof row.public_token === "string" ? row.public_token : "",
     createdAt: String(row.created_at),
     updatedAt: String(row.updated_at),
   }
@@ -39,7 +39,7 @@ export async function getGuests(): Promise<Guest[]> {
   const eventId = await getEventId()
   const { data, error } = await createSupabaseBrowserClient()
     .from("guests")
-    .select("id, full_name, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
+    .select("id, full_name, public_token, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
     .eq("event_id", eventId)
     .order("created_at", { ascending: false })
 
@@ -95,7 +95,7 @@ export async function updateGuest(id: string, data: Partial<GuestInput>): Promis
       updated_at: new Date().toISOString(),
     })
     .eq("id", id)
-    .select("id, full_name, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
+    .select("id, full_name, public_token, phone, email, allowed_companions, dietary_restrictions, personal_message, status, reservation_status, reservation_requested_at, reservation_reviewed_at, reservation_admin_note, reservation_admin_seen_at, created_at, updated_at")
     .maybeSingle()
 
   if (error) throw new Error(`No se pudo actualizar el invitado: ${error.message}`)
