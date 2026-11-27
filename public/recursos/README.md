@@ -35,9 +35,31 @@ Recursos reunidos para la experiencia **Raíz & Renacer: Alquimia de los sentido
 
 | Archivo | Dimensiones | Descripción / posible uso |
 |---|---:|---|
+| `WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg` | 1220 × 1346 | Perfil editorial ampliado de Alejandra Pavón: terapeuta integral, coach de vida, acompañamiento de procesos de transformación y creadora del Método ALE. Ideal para la sección de personas. |
+| `WhatsApp Image 2026-11-27 at 12.48.34 PM.jpeg` | 1102 × 1427 | Perfil editorial del chef ejecutivo, especialista en carnes, parrilla y cocina a la brasa. Es una copia exacta de `WhatsApp Image 2026-11-27 at 12.18.27 PM (2).jpeg`; contiene teléfono y correo. |
 | `WhatsApp Image 2026-11-27 at 12.18.27 PM (2).jpeg` | 1102 × 1427 | Perfil profesional del chef. Contiene información de contacto; confirmar autorización antes de publicar. |
 | `WhatsApp Image 2026-11-27 at 12.18.27 PM (1).jpeg` | 1448 × 1086 | Terraza con vista a las montañas. Ideal para ubicación, ambiente o galería. |
 | `WhatsApp Image 2026-11-27 at 12.18.27 PM.jpeg` | 1463 × 1075 | Sala/terraza blanca con vista panorámica. Ideal para ubicación, ambiente o galería. |
+
+### Datos editoriales identificados en los nuevos perfiles
+
+#### Alejandra Pavón
+
+- Terapeuta integral y coach de vida.
+- Acompaña procesos de transformación personal, emocional y espiritual.
+- Trabaja con personas que atraviesan ansiedad, duelo, cambios de vida o dificultades en sus relaciones.
+- Integra herramientas terapéuticas, sistémicas, emocionales y energéticas.
+- Es creadora del Método ALE: **Acepta, Localiza y Elige**.
+- Frase editorial: “No se trata solo de cambiar lo que vives, sino de transformar la manera en que eliges vivirlo.”
+
+#### Chef ejecutivo
+
+- Especialista en carnes, parrilla y cocina a la brasa.
+- Experiencia en restaurantes del Caribe, Monterrey y Morelos.
+- Participación en Sabores Morelos, Jardines de México y Festival del Vino Tampico.
+- Experiencia como instructor y juez gastronómico.
+- Habilidades: cocina a la brasa, cortes finos, gastronomía mexicana y contemporánea, gestión de restaurantes y desarrollo de menús.
+- La pieza incluye teléfono y correo; no deben publicarse desde la imagen sin autorización explícita.
 
 ## Video
 

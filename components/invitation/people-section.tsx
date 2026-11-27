@@ -1,6 +1,6 @@
 import { raizRenacerAssets } from "@/lib/events/raiz-renacer-assets"
 
-export function PeopleSection({ people }: { people: Array<{ name: string; role: string; bio: string; imageUrl?: string; methodLabel?: string }> }) {
+export function PeopleSection({ people }: { people: Array<{ name: string; role: string; bio: string; imageUrl?: string; methodLabel?: string; method?: string; quote?: string }> }) {
   const guide = people[0]
   const chef = people[1]
   return (
@@ -13,8 +13,10 @@ export function PeopleSection({ people }: { people: Array<{ name: string; role: 
             <span className="eyebrow">GUÍA DE LA CEREMONIA</span>
             <h2>{guide?.name?.split(" ").slice(0, -1).join(" ")}<br /><em>{guide?.name?.split(" ").at(-1)}</em></h2>
             <p>{guide?.role}</p>
+            <p className="people-bio">{guide?.bio}</p>
             <span className="method-label">{guide?.methodLabel}</span>
-            <div className="method-steps"><span><b>01</b>Acepta</span><span><b>02</b>Localiza</span><span><b>03</b>Elige</span></div>
+            <div className="method-steps">{(guide?.method || "Acepta · Localiza · Elige").split(" · ").map((step, index) => <span key={step}><b>0{index + 1}</b>{step}</span>)}</div>
+            {guide?.quote && <blockquote className="people-quote">“{guide.quote}”</blockquote>}
           </div>
         </article>
         <article className="chef-card">
@@ -23,6 +25,7 @@ export function PeopleSection({ people }: { people: Array<{ name: string; role: 
             <span className="eyebrow">EL ARTE DEL FUEGO</span>
             <h2>Chef <em>{chef?.name?.replace(/^Chef /, "") || "Tlatoli"}</em></h2>
             <p>{chef?.role}</p>
+            <p className="people-bio">{chef?.bio}</p>
             <span className="chef-stamp">{chef?.methodLabel || "COCINA DE AUTOR"}</span>
           </div>
         </article>

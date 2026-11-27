@@ -99,6 +99,7 @@ Validar:
 Confirmar autorización para:
 
 - retrato de Alejandra;
+- uso de la semblanza profesional de Alejandra y del Método ALE;
 - retrato y biografía del chef;
 - teléfono y correo que aparecen en la imagen del perfil;
 - imágenes del espacio;
@@ -172,6 +173,14 @@ Generar, cuando sea necesario:
 - poster del video;
 - recortes para hero desktop y mobile.
 
+#### 1.4 Normalizar perfiles editoriales
+
+- Registrar `WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg` como perfil ampliado de Alejandra.
+- Registrar `WhatsApp Image 2026-11-27 at 12.48.34 PM.jpeg` como duplicado del perfil del chef.
+- Usar la versión de Alejandra para la tarjeta pública y para una vista ampliada de semblanza.
+- No publicar directamente la pieza del chef hasta confirmar autorización de teléfono y correo.
+- Extraer la información escrita de ambos perfiles como datos HTML administrables.
+
 ### Archivos probables
 
 - `lib/events/raiz-renacer-assets.ts`
@@ -206,6 +215,8 @@ Crear tipos para:
 - galería;
 - video;
 - menú.
+- perfiles editoriales de personas;
+- frase o método destacado de cada persona.
 
 Archivo sugerido:
 
@@ -414,6 +425,16 @@ Usar datos derivados de defaults:
 - Alejandra Pavón.
 - Chef Abraham L. Delgado.
 
+Usar como fuente editorial de Alejandra `WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg`. La imagen aporta una semblanza más completa que la tarjeta actual y debe traducirse a texto accesible:
+
+- terapeuta integral y coach de vida;
+- acompañamiento de procesos de transformación personal, emocional y espiritual;
+- atención a ansiedad, duelo, cambios de vida y dificultades relacionales;
+- creadora del Método ALE: Acepta, Localiza y Elige;
+- frase destacada sobre transformar la manera de elegir cómo vivir.
+
+El perfil nuevo del chef (`WhatsApp Image 2026-11-27 at 12.48.34 PM.jpeg`) es idéntico al archivo anterior. Debe registrarse como duplicado, no descargarse ni mostrarse además de la versión canónica.
+
 Modificar:
 
 - `components/invitation/people-section.tsx`
@@ -424,6 +445,8 @@ Recibir:
 - nombre;
 - cargo;
 - biografía;
+- semblanza ampliada;
+- frase destacada;
 - método o especialidad;
 - imagen;
 - visibilidad.
@@ -449,11 +472,15 @@ create table event_people (
 
 La migración real debe seguir las convenciones de seguridad y RLS ya usadas en el proyecto.
 
+La tabla debe permitir guardar la semblanza completa y una frase destacada sin incrustarlas en una imagen. Los datos de contacto del chef deben quedar fuera del contenido público por defecto.
+
 ### Validación
 
 - Ninguna tarjeta pública muestra teléfono o correo dentro de la imagen sin autorización.
 - La sección puede ocultarse si no hay personas configuradas.
 - Los nombres y biografías no están hardcodeados en el JSX final.
+- La semblanza de Alejandra se puede leer completa en HTML y no depende de ampliar la imagen.
+- El Método ALE aparece como contenido estructurado: Acepta, Localiza y Elige.
 
 ---
 
@@ -774,7 +801,7 @@ Cada commit debe pasar typecheck y no debe mezclar cambios de contenido con migr
 
 1. Video.
 2. Galería de espacio.
-3. Datos dinámicos de personas.
+3. Datos dinámicos de personas y semblanzas editoriales.
 4. Poster y optimización multimedia.
 
 ### Prioridad posterior

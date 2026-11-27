@@ -16,6 +16,8 @@ export type InvitationContent = {
     bio: string
     imageUrl?: string
     methodLabel?: string
+    method?: string
+    quote?: string
   }>
 }
 
@@ -70,14 +72,17 @@ export function buildInvitationContent(event: PublicEvent | null): InvitationCon
           {
             name: "Alejandra Pavón",
             role: "Guía de ceremonias holísticas, terapeuta integral y coach de vida.",
-            bio: "Creadora del Método ALE: Acepta, Localiza y Elige.",
+            bio: "Acompaña procesos de transformación personal, emocional y espiritual, integrando herramientas terapéuticas, sistémicas, emocionales y energéticas.",
             methodLabel: "CREADORA DEL MÉTODO ALE",
+            method: "Acepta · Localiza · Elige",
+            quote: "No se trata solo de cambiar lo que vives, sino de transformar la manera en que eliges vivirlo.",
           },
           {
             name: "Chef Abraham L. Delgado",
             role: "Especialista en carnes, parrilla y cocina a la brasa.",
-            bio: "Una propuesta gastronómica creada para recorrer la memoria, el fuego y el sabor.",
+            bio: "Experiencia en restaurantes, festivales, formación gastronómica y desarrollo de menús.",
             methodLabel: "COCINA DE AUTOR",
+            method: "Fuego · Técnica · Sabor",
           },
         ]
       : [],

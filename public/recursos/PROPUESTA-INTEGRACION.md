@@ -177,10 +177,14 @@ La sección debe distinguir claramente:
 Recursos:
 
 - `WhatsApp Image 2026-11-27 at 12.18.59 PM.jpeg` ya contiene retratos de ambos y puede funcionar como referencia editorial.
+- `WhatsApp Image 2026-11-27 at 12.48.34 PM-2.jpeg` es el nuevo perfil editorial ampliado de Alejandra y debe ser la fuente principal para su semblanza.
+- `WhatsApp Image 2026-11-27 at 12.48.34 PM.jpeg` es un duplicado exacto del perfil profesional del chef existente.
 - `WhatsApp Image 2026-11-27 at 12.18.27 PM (2).jpeg` contiene el perfil del chef.
 - `WhatsApp Image 2026-11-27 at 12.18.27 PM (1).jpeg` contiene el retrato de Alejandra.
 
-La tarjeta pública no debe depender de una imagen que tenga información de contacto personal. La imagen del perfil del chef contiene teléfono y correo; antes de publicarla se debe confirmar autorización. Lo ideal es usar el retrato sin datos personales como imagen y mostrar solo la biografía aprobada como texto.
+La tarjeta pública debe usar la imagen de perfil como apoyo y mostrar la semblanza como HTML accesible. Para Alejandra, el contenido debe incluir su trabajo como terapeuta integral y coach de vida, su acompañamiento de procesos de transformación y el Método ALE: Acepta, Localiza y Elige.
+
+La tarjeta pública no debe depender de una imagen que tenga información de contacto personal. Las dos versiones del perfil del chef contienen teléfono y correo; antes de publicarlas se debe confirmar autorización. Lo ideal es usar un recorte o retrato sin datos de contacto como imagen y mostrar solo la biografía aprobada como texto.
 
 ### H. Espacio: transmitir el lugar
 
@@ -256,6 +260,8 @@ El texto principal del video debe existir también como texto HTML fuera del vid
 | `12.18.27 PM.jpeg` | Espacio | Sala y vista panorámica |
 | `12.18.27 PM (1).jpeg` | Espacio / ubicación | Terraza y montañas |
 | `12.18.27 PM (2).jpeg` | Perfil del chef | Solo con autorización de datos |
+| `12.48.34 PM-2.jpeg` | Perfil de Alejandra | Semblanza profesional y Método ALE |
+| `12.48.34 PM.jpeg` | Perfil del chef | Duplicado exacto; contiene datos de contacto |
 | Video `12.22.23 PM.mp4` | Bienvenida / narrativa | Mensaje audiovisual |
 
 ---
@@ -320,6 +326,18 @@ Se recomienda una tabla `event_people`:
 - `is_visible`
 
 Esto permite que futuras experiencias tengan diferentes guías, chefs o artistas.
+
+Para este evento, el contenido inicial de `event_people` debe guardar también una semblanza ampliada y el método de trabajo de cada guía. En particular:
+
+- Alejandra Pavón:
+  - título: `Terapeuta integral y coach de vida`;
+  - método: `Acepta · Localiza · Elige`;
+  - biografía: acompañamiento de procesos de transformación personal, emocional y espiritual;
+  - frase: `No se trata solo de cambiar lo que vives, sino de transformar la manera en que eliges vivirlo.`
+- Chef ejecutivo:
+  - título: `Especialista en carnes, parrilla y cocina a la brasa`;
+  - biografía: experiencia en restaurantes, festivales, formación gastronómica y desarrollo de menús;
+  - no guardar teléfono o correo como contenido público por defecto.
 
 ### 5.4 Crear un registro de assets
 
