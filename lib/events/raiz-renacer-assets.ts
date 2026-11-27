@@ -1,7 +1,7 @@
 const resource = (fileName: string) => `/recursos/${encodeURIComponent(fileName).replace(/%2F/g, "/")}`
 
 export const raizRenacerAssets = {
-  hero: resource("WhatsApp Image 2026-11-27 at 12.18.59 PM.jpeg"),
+  hero: resource("raiz-renacer-hero.png"),
   welcome: resource("WhatsApp Image 2026-11-27 at 12.19.14 PM.jpeg"),
   concepts: resource("raiz-renacer-tierra-renacer.png"),
   itinerary: resource("WhatsApp Image 2026-11-27 at 12.21.58 PM.jpeg"),
