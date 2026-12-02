@@ -17,7 +17,7 @@ export function useInvitationState({ event, guest }: { event: PublicEvent | null
   const eventName = event?.event.name || "Raíz & Renacer"
   const eventSubtitle = event?.event.subtitle || "Alquimia de los sentidos"
   const eventLocation = getPublicLocationLabel(event?.event.location_label)
-  const eventDate = event?.event.event_date || "2026-12-19T19:00:00-06:00"
+  const eventDate = event?.event.event_date || "2026-12-19T18:00:00-06:00"
   const eventPrice = event?.event.price ? `$${event.event.price.toLocaleString("es-MX")} MXN` : "$2,500 MXN"
   const whatsappDisplay = event?.settings?.whatsapp_phone?.trim() || ""
   const whatsappPhone = whatsappDisplay.replace(/\D/g, "")
